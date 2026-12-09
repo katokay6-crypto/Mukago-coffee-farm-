@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#245b36">
+  <meta name="description" content="Mukago Farm Management System">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Mukago Farm Management System</title>
+  <style>
+    :root{--green:#245b36;--pale:#edf5ee;--ink:#1d2b20;--muted:#66736a;--line:#dce5dd}
+    *{box-sizing:border-box}body{margin:0;font:16px system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f8f6;color:var(--ink)}
+    header{background:var(--green);color:white;padding:22px 16px}header h1{font-size:1.35rem;margin:0 0 5px}header p{margin:0;color:#e0eee2;font-size:.92rem}
+    main{max-width:1000px;margin:auto;padding:16px}.notice{background:#fff8df;border:1px solid #ead99b;padding:12px;border-radius:10px;font-size:.9rem;margin-bottom:14px}
+    nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:999px;padding:9px 13px;color:var(--ink)}
+    nav button.active{background:var(--green);color:white;border-color:var(--green)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+    .card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}.metric{font-size:1.45rem;font-weight:700;color:var(--green)}.muted{color:var(--muted);font-size:.88rem}
+    h2{font-size:1.12rem;margin:0 0 12px}.panel{margin-bottom:14px}
+    label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7cd;border-radius:8px;font:inherit;background:white}
+    textarea{min-height:75px}form button,.action{border:0;background:var(--green);color:white;padding:11px 15px;border-radius:8px;font:inherit;font-weight:600;margin-top:12px}
+    .secondary{background:#eaf1eb;color:var(--green);border:1px solid var(--line)}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+    table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{background:var(--pale)}
+    .hidden{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:.8rem}
+    footer{text-align:center;color:var(--muted);padding:18px;font-size:.8rem}
+  </style>
+</head>
+<body>
+<header><h1>Mukago Farm Management System</h1><p>Farm records • Coffee gardens • Nursery • Staff • Harvests</p></header>
+<main>
+  <div class="notice"><strong>Prototype notice:</strong> This version stores records only in this browser on this device. It does not yet provide secure staff accounts or automatic sharing between phones and computers. Do not store passwords or confidential information here.</div>
+  <nav id="tabs">
+    <button class="active" data-tab="dashboard">Dashboard</button>
+    <button data-tab="staff">Staff</button>
+    <button data-tab="gardens">Coffee gardens</button>
+    <button data-tab="nursery">Nursery</button>
+    <button data-tab="harvests">Harvests</button>
+    <button data-tab="backup">Backup</button>
+  </nav>
+  <section id="dashboard" class="tab">
+    <div class="grid">
+      <div class="card"><div class="muted">Staff listed</div><div class="metric" id="mStaff">0</div></div>
+      <div class="card"><div class="muted">Coffee gardens</div><div class="metric" id="mGardens">0</div></div>
+      <div class="card"><div class="muted">Nursery seedlings</div><div class="metric" id="mSeedlings">0</div></div>
+      <div class="card"><div class="muted">Harvest records</div><div class="metric" id="mHarvests">0</div></div>
+    </div>
+    <div class="panel"><h2>Farm profile</h2><p><strong>Farm:</strong> Mukago Farm</p><p><strong>Manager:</strong> Mr Kay</p><p><strong>Administrator:</strong> Farm Administrator</p><p><strong>Currency:</strong> UGX</p></div>
+    <div class="panel"><h2>Getting started</h2><p class="muted">Use the tabs to add and review farm records. Use Backup to export a copy before changing devices or clearing browser data.</p></div>
+  </section>
+  <section id="staff" class="tab hidden">
+    <div class="panel"><h2>Staff register</h2><form id="staffForm">
+      <div class="row"><div><label>Full name</label><input name="name" required></div><div><label>Role</label><select name="role"><option>Manager</option><option>Supervisor</option><option>Worker</option></select></div></div>
+      <button>Add staff member</button></form></div>
+    <div class="panel"><h2>Registered staff</h2><div id="staffList"></div></div>
+  </section>
+  <section id="gardens" class="tab hidden">
+    <div class="panel"><h2>Coffee garden register</h2><form id="gardenForm">
+      <div class="row"><div><label>Garden name</label><input name="name" required></div><div><label>Variety</label><select name="variety"><option>Robusta</option><option>Arabica</option><option>Both</option></select></div><div><label>Size (acres)</label><input name="acres" type="number" min="0" step="0.1" required></div></div>
+      <div class="row"><div><label>Location</label><input name="location"></div><div><label>Number of trees</label><input name="trees" type="number" min="0"></div></div><label>Notes</label><textarea name="notes"></textarea><button>Add garden</button></form></div>
+    <div class="panel"><h2>Registered gardens</h2><div id="gardenList"></div></div>
+  </section>
+  <section id="nursery" class="tab hidden">
+    <div class="panel"><h2>Nursery register</h2><form id="nurseryForm">
+      <div class="row"><div><label>Nursery name</label><input name="name" required></div><div><label>Variety</label><select name="variety"><option>Both</option><option>Robusta</option><option>Arabica</option></select></div></div>
+      <div class="row"><div><label>Total seedlings</label><input name="total" type="number" min="0" required></div><div><label>Ready for planting</label><input name="ready" type="number" min="0" required></div><div><label>Establishment date</label><input name="date" type="date"></div></div><button>Add nursery record</button></form></div>
+    <div class="panel"><h2>Nursery records</h2><div id="nurseryList"></div></div>
+  </section>
+  <section id="harvests" class="tab hidden">
+    <div class="panel"><h2>Coffee harvest register</h2><form id="harvestForm">
+      <div class="row"><div><label>Garden</label><input name="garden" required></div><div><label>Variety</label><select name="variety"><option>Both</option><option>Robusta</option><option>Arabica</option></select></div><div><label>Quantity</label><input name="quantity" type="number" min="0" step="0.1" required></div></div>
+      <div class="row"><div><label>Unit</label><select name="unit"><option>bags</option><option>kg</option></select></div><div><label>Harvest date</label><input name="date" type="date" required></div></div><label>Condition / notes</label><textarea name="notes"></textarea><button>Add harvest record</button></form></div>
+    <div class="panel"><h2>Harvest records</h2><div id="harvestList"></div></div>
+  </section>
+  <section id="backup" class="tab hidden">
+    <div class="panel"><h2>Backup and restore</h2><p class="muted">Download a JSON backup of records stored in this browser. Keep it somewhere safe. Restoring replaces the records currently in this browser.</p>
+      <div class="actions"><button class="action" id="exportBtn">Download backup</button><label class="action secondary" for="importFile">Restore backup file</label><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+      <p id="backupMsg" class="muted"></p>
+    </div>
+  </section>
+</main>
+<footer>Mukago Farm • Local-first starter application</footer>
+<script>
+const KEY='mukagoFarmDataV1';
+let data={staff:[],gardens:[],nurseries:[],harvests:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)data={...data,...saved}}catch(e){}
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const table=(headers,rows)=>rows.length?`<table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="muted">No records added yet.</p>';
+function render(){
+ document.getElementById('mStaff').textContent=data.staff.length;
+ document.getElementById('mGardens').textContent=data.gardens.length;
+ document.getElementById('mSeedlings').textContent=data.nurseries.reduce((n,x)=>n+(Number(x.total)||0),0);
+ document.getElementById('mHarvests').textContent=data.harvests.length;
+ document.getElementById('staffList').innerHTML=table(['Name','Role'],data.staff.map(x=>[x.name,x.role]));
+ document.getElementById('gardenList').innerHTML=table(['Garden','Variety','Acres','Location','Trees','Notes'],data.gardens.map(x=>[x.name,x.variety,x.acres,x.location,x.trees,x.notes]));
+ document.getElementById('nurseryList').innerHTML=table(['Nursery','Variety','Total','Ready','Date'],data.nurseries.map(x=>[x.name,x.variety,x.total,x.ready,x.date]));
+ document.getElementById('harvestList').innerHTML=table(['Garden','Variety','Quantity','Date','Condition'],data.harvests.map(x=>[x.garden,x.variety,`${x.quantity} ${x.unit}`,x.date,x.notes]));
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))}));
+function formHandler(id,key){document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target).entries());data[key].push(obj);e.target.reset();save()})}
+formHandler('staffForm','staff');formHandler('gardenForm','gardens');formHandler('nurseryForm','nurseries');formHandler('harvestForm','harvests');
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mukago-farm-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.staff)||!Array.isArray(d.gardens)||!Array.isArray(d.nurseries)||!Array.isArray(d.harvests))throw Error();if(confirm('Restore this backup? Current browser records will be replaced.')){data=d;save();document.getElementById('backupMsg').textContent='Backup restored.'}}catch(err){document.getElementById('backupMsg').textContent='Could not read that backup file.'}e.target.value=''};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
