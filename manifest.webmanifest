@@ -1,0 +1,10 @@
+{
+  "name": "Mukago Farm Management System",
+  "short_name": "Mukago Farm",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#245b36",
+  "description": "Local-first farm record management for Mukago Farm"
+}
