@@ -1,5 +1,5 @@
 
-const CACHE = "mukago-farm-shell-v1";
+const CACHE = "mukago-farm-shell-v2";
 const FILES = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
